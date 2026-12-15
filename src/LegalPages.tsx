@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -47,8 +48,7 @@ const content = {
         text: "This policy may be updated as NETORA develops. The latest version will be published on this page.",
       },
     ],
-    termsIntro:
-      "By using NETORA, you agree to the following terms.",
+    termsIntro: "By using NETORA, you agree to the following terms.",
     termsSections: [
       {
         title: "1. Purpose of the service",
@@ -82,6 +82,7 @@ const content = {
     emailButton: "Send an email",
     footer: "NETORA — Internet Speed Test",
   },
+
   RU: {
     privacy: "Политика конфиденциальности",
     terms: "Условия использования",
@@ -150,6 +151,7 @@ const content = {
     emailButton: "Написать письмо",
     footer: "NETORA — Тест скорости интернета",
   },
+
   ET: {
     privacy: "Privaatsuspoliitika",
     terms: "Kasutustingimused",
@@ -224,7 +226,6 @@ export default function LegalPages() {
   const [page, setPage] = useState<Page>(null);
   const [language, setLanguage] = useState<Language>("EN");
   const [dark, setDark] = useState(false);
-  const [footer, setFooter] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     const readPage = () => {
@@ -257,7 +258,6 @@ export default function LegalPages() {
     };
 
     readLanguage();
-
     document.addEventListener("change", readLanguage);
 
     return () => document.removeEventListener("change", readLanguage);
@@ -275,6 +275,7 @@ export default function LegalPages() {
     if (!app) return;
 
     const observer = new MutationObserver(updateTheme);
+
     observer.observe(app, {
       attributes: true,
       attributeFilter: ["class"],
@@ -283,33 +284,9 @@ export default function LegalPages() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const findFooter = () => {
-      setFooter(document.querySelector<HTMLElement>(".footer"));
-    };
-
-    findFooter();
-
-    const observer = new MutationObserver(findFooter);
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   if (typeof document === "undefined") return null;
 
   const t = content[language];
-
-  const footerLinks = (
-    <nav className="legal-footer-links" aria-label="Legal information">
-      <a href="#privacy">{t.privacy}</a>
-      <a href="#terms">{t.terms}</a>
-      <a href="#contact">{t.contact}</a>
-    </nav>
-  );
 
   const overlay = page ? (
     <div className={`app ${dark ? "dark" : ""} netora-legal-shell`}>
@@ -427,14 +404,11 @@ export default function LegalPages() {
         </a>
       </main>
 
-      <footer className="legal-page-footer">{t.footer} · © 2026</footer>
+      <footer className="legal-page-footer">
+        {t.footer} · © 2026
+      </footer>
     </div>
   ) : null;
 
-  return (
-    <>
-      {footer && createPortal(footerLinks, footer)}
-      {overlay && createPortal(overlay, document.body)}
-    </>
-  );
+  return <>{overlay && createPortal(overlay, document.body)}</>;
 }
