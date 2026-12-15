@@ -135,6 +135,7 @@ const translations = {
     providerUnknown: "Unknown provider", locationUnknown: "Unknown location",
     testFailed: "Test failed", startError: "Could not start the speed test. Please try again.",
     adLabel: "ADVERTISEMENT", adPlaceholder: "Advertisement space",
+    privacyLink: "Privacy Policy", termsLink: "Terms of Use", contactLink: "Contact",
   },
   RU: {
     speedTest: "Тест скорости", diagnostics: "Диагностика", network: "Сеть",
@@ -212,6 +213,7 @@ const translations = {
     providerUnknown: "Неизвестный провайдер", locationUnknown: "Местоположение неизвестно",
     testFailed: "Ошибка теста", startError: "Не удалось запустить тест. Попробуй ещё раз.",
     adLabel: "РЕКЛАМНОЕ МЕСТО", adPlaceholder: "Здесь будет реклама",
+    privacyLink: "Политика конфиденциальности", termsLink: "Условия использования", contactLink: "Контакты",
   },
   ET: {
     speedTest: "Kiirustest", diagnostics: "Diagnostika", network: "Võrk",
@@ -289,6 +291,7 @@ const translations = {
     providerUnknown: "Tundmatu teenusepakkuja", locationUnknown: "Tundmatu asukoht",
     testFailed: "Test ebaõnnestus", startError: "Kiirustesti ei saanud käivitada. Proovi uuesti.",
     adLabel: "REKLAAMIPIND", adPlaceholder: "Siia tuleb reklaam",
+    privacyLink: "Privaatsuspoliitika", termsLink: "Kasutustingimused", contactLink: "Kontakt",
   },
 };
 
@@ -302,41 +305,19 @@ function AdSlot({ language }: { language: Language }) {
     RU: { label: "РЕКЛАМНОЕ МЕСТО", placeholder: "Здесь будет реклама" },
     ET: { label: "REKLAAMIPIND", placeholder: "Siia tuleb reklaam" },
   };
-
   const text = labels[language];
 
   return (
-    <aside
-      aria-label={text.label}
-      style={{
-        width: "100%",
-        maxWidth: "850px",
-        minHeight: "112px",
-        margin: "30px auto",
-        padding: "20px",
-        boxSizing: "border-box",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "10px",
-        border: "1px dashed var(--border)",
-        borderRadius: "15px",
-        background: "var(--surface)",
-        color: "var(--muted)",
-        textAlign: "center",
-      }}
-    >
-      <span style={{
-        fontSize: "9px",
-        fontWeight: 800,
-        letterSpacing: "1.5px",
-      }}>
-        {text.label}
-      </span>
-      <span style={{ fontSize: "12px" }}>
-        {text.placeholder}
-      </span>
+    <aside aria-label={text.label} style={{
+      width: "100%", maxWidth: "850px", minHeight: "112px",
+      margin: "30px auto", padding: "20px", boxSizing: "border-box",
+      display: "flex", flexDirection: "column", alignItems: "center",
+      justifyContent: "center", gap: "10px",
+      border: "1px dashed var(--border)", borderRadius: "15px",
+      background: "var(--surface)", color: "var(--muted)", textAlign: "center",
+    }}>
+      <span style={{ fontSize: "9px", fontWeight: 800, letterSpacing: "1.5px" }}>{text.label}</span>
+      <span style={{ fontSize: "12px" }}>{text.placeholder}</span>
     </aside>
   );
 }
@@ -350,15 +331,9 @@ function App() {
   const [selectedTask, setSelectedTask] = useState<TaskType>("gaming");
   const [showIp, setShowIp] = useState(false);
   const [networkInfo, setNetworkInfo] = useState<NetworkInfo>(emptyNetwork);
-  const [theme, setTheme] = useState<Theme>(() => {
-    return (localStorage.getItem("netora-theme") as Theme) || "light";
-  });
-  const [language, setLanguage] = useState<Language>(() => {
-    return (localStorage.getItem("netora-language") as Language) || "EN";
-  });
-  const [unit, setUnit] = useState<Unit>(() => {
-    return (localStorage.getItem("netora-unit") as Unit) || "Mbps";
-  });
+  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem("netora-theme") as Theme) || "light");
+  const [language, setLanguage] = useState<Language>(() => (localStorage.getItem("netora-language") as Language) || "EN");
+  const [unit, setUnit] = useState<Unit>(() => (localStorage.getItem("netora-unit") as Unit) || "Mbps");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -388,11 +363,9 @@ function App() {
         const data = await response.json();
         if (!active) return;
 
-        const connection = (
-          navigator as Navigator & {
-            connection?: { type?: string; effectiveType?: string };
-          }
-        ).connection;
+        const connection = (navigator as Navigator & {
+          connection?: { type?: string; effectiveType?: string };
+        }).connection;
 
         let connectionType = t.browserUnknown;
         if (connection?.type) connectionType = connection.type.toUpperCase();
@@ -432,22 +405,19 @@ function App() {
     const upload = results.getUploadBandwidth();
     const ping = results.getUnloadedLatency();
     const jitter = results.getUnloadedJitter();
-    const downloadPing = results.getDownLoadedLatency?.();
-    const uploadPing = results.getUpLoadedLatency?.();
 
     const next: Metrics = {
       download: download != null ? download / 1_000_000 : null,
       upload: upload != null ? upload / 1_000_000 : null,
       ping: ping ?? null,
       jitter: jitter ?? null,
-      downloadPing: downloadPing ?? null,
-      uploadPing: uploadPing ?? null,
+      downloadPing: results.getDownLoadedLatency?.() ?? null,
+      uploadPing: results.getUpLoadedLatency?.() ?? null,
     };
 
     setMetrics(next);
     if (next.upload !== null) setPhase("upload");
-    else if (next.download !== null) setPhase("download");
-    else if (next.ping !== null) setPhase("download");
+    else if (next.download !== null || next.ping !== null) setPhase("download");
   };
 
   const startTest = () => {
@@ -846,6 +816,11 @@ function App() {
         <a href="#top" className="footer-brand">NETORA<span>.</span></a>
         <span>{t.created}</span>
         <span>© 2026 NETORA</span>
+        <nav className="legal-footer-links">
+          <a href="#privacy">{t.privacyLink}</a>
+          <a href="#terms">{t.termsLink}</a>
+          <a href="#contact">{t.contactLink}</a>
+        </nav>
       </footer>
     </div>
   );
