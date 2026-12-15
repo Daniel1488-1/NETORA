@@ -6,6 +6,8 @@ import "./Enhancements.css";
 import App from "./App";
 import EnhancementLayer from "./EnhancementLayer";
 import LegalPages from "./LegalPages";
+import PremiumLayer from "./PremiumLayer";
+import AuthLayer from "./AuthLayer";
 
 function Root() {
   return (
@@ -13,6 +15,8 @@ function Root() {
       <App />
       <EnhancementLayer />
       <LegalPages />
+      <PremiumLayer />
+      <AuthLayer />
     </>
   );
 }
@@ -20,5 +24,5 @@ function Root() {
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Root />
-  </StrictMode>
+  </StrictMode>,
 );

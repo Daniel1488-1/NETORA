@@ -1,0 +1,264 @@
+
+.netora-auth-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 17px;
+  border: 1px solid var(--border, #dce3ed);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  color: var(--text, #172033);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.netora-auth-nav:hover {
+  border-color: var(--blue, #3478f6);
+  color: var(--blue, #3478f6);
+}
+
+.netora-auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 15, 30, 0.62);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.netora-auth-modal {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border: 1px solid var(--border, #e5eaf2);
+  border-radius: 24px;
+  background: var(--surface, #fff);
+  color: var(--text, #172033);
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.25);
+  animation: netora-auth-appear 0.22s ease-out;
+}
+
+.netora-auth-content {
+  padding: 34px;
+}
+
+.netora-auth-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-soft, #f3f6fa);
+  color: var(--text, #172033);
+  cursor: pointer;
+}
+
+.netora-auth-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 20px;
+  border-radius: 17px;
+  background: var(--blue-soft, #eaf1ff);
+  color: var(--blue, #3478f6);
+}
+
+.netora-auth-content h2 {
+  margin: 0 40px 9px 0;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.netora-auth-description {
+  margin: 0 0 25px;
+  color: var(--muted, #8995a8);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.netora-auth-google,
+.netora-auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 49px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.netora-auth-google {
+  border: 1px solid var(--border, #dce3ed);
+  background: var(--surface, #fff);
+  color: var(--text, #172033);
+}
+
+.netora-auth-google:hover {
+  border-color: var(--blue, #3478f6);
+}
+
+.netora-auth-google svg {
+  width: 19px;
+  height: 19px;
+}
+
+.netora-auth-google:disabled,
+.netora-auth-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.netora-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 23px 0;
+  color: var(--muted, #8995a8);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.netora-auth-divider::before,
+.netora-auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border, #e5eaf2);
+}
+
+.netora-auth-label {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--text, #172033);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.netora-auth-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--border, #dce3ed);
+  border-radius: 12px;
+  background: var(--surface-soft, #f8faff);
+  color: var(--muted, #8995a8);
+  transition: 0.2s ease;
+}
+
+.netora-auth-input-wrap:focus-within {
+  border-color: var(--blue, #3478f6);
+  box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.1);
+}
+
+.netora-auth-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text, #172033);
+  font: inherit;
+  font-size: 14px;
+}
+
+.netora-auth-input-wrap input::placeholder {
+  color: var(--muted, #8995a8);
+}
+
+.netora-auth-submit {
+  margin-top: 8px;
+  border: 0;
+  background: var(--blue, #3478f6);
+  color: white;
+}
+
+.netora-auth-submit:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.netora-auth-error {
+  margin: 12px 0;
+  color: #dc4242;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.netora-auth-switch {
+  margin: 22px 0 0;
+  color: var(--muted, #8995a8);
+  text-align: center;
+  font-size: 13px;
+}
+
+.netora-auth-switch button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--blue, #3478f6);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.netora-auth-user {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--border, #e5eaf2);
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+}
+
+.netora-auth-user span {
+  color: var(--muted, #8995a8);
+  font-size: 13px;
+}
+
+@keyframes netora-auth-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .netora-auth-content {
+    padding: 27px 22px;
+  }
+
+  .netora-auth-content h2 {
+    font-size: 22px;
+  }
+}
