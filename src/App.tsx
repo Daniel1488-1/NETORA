@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import SpeedTest from "@cloudflare/speedtest";
 import {
   Activity, ArrowDown, ArrowUp, Globe2, Gauge, Radio, Zap, MapPin,
-Wifi, CheckCircle2, RotateCcw, Gamepad2, Video, MonitorPlay, Phone,
-Server, Network, ShieldCheck, Eye, EyeOff, Moon, Sun, Settings,
-Info, Signal, Clock3, GaugeCircle, Copy, ExternalLink,
+  Wifi, CheckCircle2, RotateCcw, Gamepad2, Video, MonitorPlay, Phone,
+  Server, Network, ShieldCheck, Eye, EyeOff, Moon, Sun, Settings,
+  Info, Signal, Clock3, GaugeCircle, Copy, ExternalLink,
 } from "lucide-react";
 import "./App.css";
 
@@ -134,6 +134,7 @@ const translations = {
     browserUnknown: "Not reported by browser", unavailable: "Unavailable",
     providerUnknown: "Unknown provider", locationUnknown: "Unknown location",
     testFailed: "Test failed", startError: "Could not start the speed test. Please try again.",
+    adLabel: "ADVERTISEMENT", adPlaceholder: "Advertisement space",
   },
   RU: {
     speedTest: "Тест скорости", diagnostics: "Диагностика", network: "Сеть",
@@ -210,6 +211,7 @@ const translations = {
     browserUnknown: "Браузер не сообщает", unavailable: "Недоступно",
     providerUnknown: "Неизвестный провайдер", locationUnknown: "Местоположение неизвестно",
     testFailed: "Ошибка теста", startError: "Не удалось запустить тест. Попробуй ещё раз.",
+    adLabel: "РЕКЛАМНОЕ МЕСТО", adPlaceholder: "Здесь будет реклама",
   },
   ET: {
     speedTest: "Kiirustest", diagnostics: "Diagnostika", network: "Võrk",
@@ -286,11 +288,57 @@ const translations = {
     browserUnknown: "Brauser ei teavita", unavailable: "Pole saadaval",
     providerUnknown: "Tundmatu teenusepakkuja", locationUnknown: "Tundmatu asukoht",
     testFailed: "Test ebaõnnestus", startError: "Kiirustesti ei saanud käivitada. Proovi uuesti.",
+    adLabel: "REKLAAMIPIND", adPlaceholder: "Siia tuleb reklaam",
   },
 };
 
 function formatValue(value: number | null, digits = 1) {
   return value === null || !Number.isFinite(value) ? "--" : value.toFixed(digits);
+}
+
+function AdSlot({ language }: { language: Language }) {
+  const labels = {
+    EN: { label: "ADVERTISEMENT", placeholder: "Advertisement space" },
+    RU: { label: "РЕКЛАМНОЕ МЕСТО", placeholder: "Здесь будет реклама" },
+    ET: { label: "REKLAAMIPIND", placeholder: "Siia tuleb reklaam" },
+  };
+
+  const text = labels[language];
+
+  return (
+    <aside
+      aria-label={text.label}
+      style={{
+        width: "100%",
+        maxWidth: "850px",
+        minHeight: "112px",
+        margin: "30px auto",
+        padding: "20px",
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "10px",
+        border: "1px dashed var(--border)",
+        borderRadius: "15px",
+        background: "var(--surface)",
+        color: "var(--muted)",
+        textAlign: "center",
+      }}
+    >
+      <span style={{
+        fontSize: "9px",
+        fontWeight: 800,
+        letterSpacing: "1.5px",
+      }}>
+        {text.label}
+      </span>
+      <span style={{ fontSize: "12px" }}>
+        {text.placeholder}
+      </span>
+    </aside>
+  );
 }
 
 function App() {
@@ -683,6 +731,8 @@ function App() {
           </div>
         </section>
 
+        <AdSlot language={language} />
+
         <section className="diagnostics-section" id="diagnostics">
           <div className="section-heading">
             <div className="section-label">{t.smartDiagnostics}</div>
@@ -772,6 +822,8 @@ function App() {
         </section>
 
         <p className="privacy-note">{t.privacy}</p>
+
+        <AdSlot language={language} />
 
         <section className="about-section" id="about">
           <div className="about-header">
